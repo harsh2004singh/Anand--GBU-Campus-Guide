@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+langchain-huggingface
+langchain-community
+langchain-text-splitters
+langchain-ollama
+faiss-cpu
+sentence-transformers
+torch

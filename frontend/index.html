@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANAND - GBU CampusGuide</title>
+
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Background: animated glowing orb (drawn by script.js) + centre GBU logo -->
+    <div class="bg-layer">
+      <canvas id="ai-orb-canvas"></canvas>
+      <img src="https://hostels.gbu.ac.in/images/logo/GBU%20logo.png" alt="" aria-hidden="true" class="bg-logo" onerror="this.style.display='none'" />
+      <div class="spatial-vignette"></div>
+    </div>
+
+    <!-- TOP BAR: brand (left) + theme switcher (right) -->
+    <header class="topbar">
+      <div class="liquid-glass brand">
+        <img src="https://hostels.gbu.ac.in/images/logo/GBU%20logo.png" alt="GBU logo" class="logo-badge" onerror="this.style.display='none'" />
+        <span class="brand-text">ANAND - GBU CampusGuide</span>
+      </div>
+
+      <div class="liquid-glass theme-switch" role="group" aria-label="Theme Switcher">
+        <div id="theme-pill-slider" class="theme-pill-slider"></div>
+
+        <button class="theme-btn" data-mode="light" onclick="setTheme('light')" title="Light Mode">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <span>Light</span>
+        </button>
+
+        <button class="theme-btn" data-mode="dark" onclick="setTheme('dark')" title="Dark Mode">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+          <span>Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="stage-wrapper">
+      <main id="main-stage">
+        <!-- HOME VIEW: greeting + 6 quick tiles (hidden after the first question) -->
+        <section id="home-view">
+          <div class="hero-text">
+            <h1 id="hero-greeting" class="hero-gradient-text hero-fluid-title">Good Morning</h1>
+            <p class="hero-fluid-subtitle">What would you like to know today?</p>
+          </div>
+
+          <!-- The tiles are created by script.js from the TILES list -->
+          <div id="tile-grid"></div>
+        </section>
+
+        <!-- CHAT VIEW: all questions and answers (shown after the first question) -->
+        <section id="response-view" class="view-hidden">
+          <div class="message-area-frame">
+            <img src="https://hostels.gbu.ac.in/images/logo/GBU%20logo.png" alt="" aria-hidden="true" class="chat-watermark" onerror="this.style.display='none'" />
+            <div id="chat-blocks-container" class="chat-scroll-area"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- SEARCH BAR at the bottom -->
+      <footer class="dock-wrap">
+        <form id="campus-search-form" class="spatial-dock" onsubmit="handleSearchSubmit(event)">
+          <!-- Small spinning colour ring (speeds up while waiting for an answer) -->
+          <div class="orb-dot">
+            <div id="dock-orb-ring"></div>
+            <div class="orb-core"></div>
+          </div>
+
+          <input id="campus-input" type="text" autocomplete="off" placeholder="Ask Campus AI anything..." />
+
+          <button type="submit" id="send-btn" aria-label="Send query">
+            <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18" />
+            </svg>
+          </button>
+        </form>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
